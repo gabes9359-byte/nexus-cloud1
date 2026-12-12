@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090713">
+<title>NEXUS CLOUD</title>
+<style>
+:root{--bg:#090713;--panel:#151126;--panel2:#1d1733;--purple:#8b5cf6;--pink:#c084fc;--text:#f7f4ff;--muted:#aaa2c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#39205f 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0815eF;backdrop-filter:blur(14px);border-bottom:1px solid #302448;padding:14px 5%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:#b794ff}.status{font-size:11px;color:#cbb8ff;border:1px solid #6747a1;border-radius:20px;padding:6px 10px}
+main{max-width:1100px;margin:auto;padding:28px 5% 60px}
+.hero{border:1px solid #4c3475;border-radius:22px;padding:26px;background:linear-gradient(115deg,#21143b,#17112b 60%,#302052);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-70px;top:-75px;background:radial-gradient(circle,#a78bfa66,transparent 68%)}
+.eyebrow{color:#c4a9ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:10px 0}.hero p{color:#c5bdd8;max-width:540px;line-height:1.55}
+button{border:0;border-radius:12px;background:linear-gradient(100deg,#8b5cf6,#a855f7);color:white;padding:12px 18px;font-weight:800;font-size:14px;cursor:pointer}
+button.secondary{background:#29213e;border:1px solid #59467e}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px;gap:12px}h2{font-size:19px;margin:0}.hint{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.game{background:var(--panel);border:1px solid #302544;border-radius:16px;overflow:hidden}
+.art{height:112px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,#312052,#151124)}
+.game:nth-child(2) .art{background:linear-gradient(135deg,#163b49,#172035)}.game:nth-child(3) .art{background:linear-gradient(135deg,#4a263d,#21152d)}.game:nth-child(4) .art{background:linear-gradient(135deg,#3c3b1e,#1d1930)}
+.game-info{padding:12px}.game-info strong{display:block}.game-info small{color:var(--muted)}.game-info button{width:100%;margin-top:10px;padding:9px}
+.panel{background:var(--panel);border:1px solid #302544;border-radius:16px;padding:16px;margin-top:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.pill{font-size:11px;color:#d6c4ff;background:#38275b;padding:5px 9px;border-radius:20px}
+footer{text-align:center;color:#756c8b;font-size:11px;padding:25px}
+#notice{display:none;margin-top:14px;padding:12px;border-radius:12px;background:#251c3c;border:1px solid #63479a;color:#e4d8ff;font-size:13px}
+@media(min-width:700px){.hero{padding:42px}.art{height:145px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NEXUS <span>CLOUD</span></div><div class="status">● PROTÓTIPO</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Seu espaço gamer</div>
+<h1>Jogue. Conecte.<br>Explore.</h1>
+<p>Uma plataforma para reunir seus jogos e jogar com amigos. Estamos construindo o NEXUS CLOUD passo a passo.</p>
+<button onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Explorar jogos ↓</button>
+</section>
+<div class="section-head" id="catalogo"><h2>Catálogo de jogos</h2><span class="hint">Demonstração</span></div>
+<section class="grid">
+<article class="game"><div class="art">🧱</div><div class="game-info"><strong>Minecraft</strong><small>Sobrevivência e criação</small><button onclick="info('Minecraft')">Selecionar</button></div></article>
+<article class="game"><div class="art">🚗</div><div class="game-info"><strong>Corrida</strong><small>Velocidade e competição</small><button onclick="info('Corrida')">Selecionar</button></div></article>
+<article class="game"><div class="art">⚔️</div><div class="game-info"><strong>Aventura</strong><small>Exploração e desafios</small><button onclick="info('Aventura')">Selecionar</button></div></article>
+<article class="game"><div class="art">🏎️</div><div class="game-info"><strong>Arcade</strong><small>Partidas rápidas</small><button onclick="info('Arcade')">Selecionar</button></div></article>
+</section>
+<div id="notice" role="status"></div>
+<section class="panel">
+<div class="row"><div><strong>Área de amigos</strong><div class="muted">Convide seus amigos quando as sessões online estiverem prontas.</div></div><span class="pill">EM BREVE</span></div>
+</section>
+<section class="panel">
+<div class="row"><div><strong>Streaming de jogos</strong><div class="muted">A conexão com um servidor de jogos ainda não foi configurada.</div></div><span class="pill">FASE 1</span></div>
+</section>
+</main>
+<footer>NEXUS CLOUD • Projeto independente • Protótipo de interface</footer>
+<script>
+function info(game){
+ const n=document.getElementById('notice');
+ n.style.display='block';
+ n.textContent='Você selecionou '+game+'. Esta é uma demonstração da interface; o jogo ainda não está conectado a um servidor de streaming.';
+ n.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>
